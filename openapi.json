@@ -1,0 +1,235 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "B2B Lead Enricher, Shopify Store Intel & AI Data API",
+    "version": "1.0.0",
+    "description": "Zero-browser B2B data API: Shopify store intelligence (installed apps, pricing, emails), Shopify products scraper, B2B website contact & tech stack enricher (HTTP headers + JSON-LD), Y Combinator hiring startups, 4-board deduplicated remote tech jobs (with salary & visa flags), and LLM website-to-Markdown converter."
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-VERCEL-APP.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/shopify-intel": {
+      "get": {
+        "summary": "Analyze Shopify Store (Apps, Pricing, Emails & Socials)",
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://www.allbirds.com"
+            },
+            "description": "Comma-separated Shopify store URLs"
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured Shopify store intelligence JSON"
+          }
+        }
+      }
+    },
+    "/api/shopify-products": {
+      "get": {
+        "summary": "Scrape Shopify Store Products, Prices, Discounts & Stock",
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://www.allbirds.com"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "onlyInStock",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shopify products array"
+          }
+        }
+      }
+    },
+    "/api/b2b-enrich": {
+      "get": {
+        "summary": "Enrich Company Domains (Emails, Phones, Socials, 18+ Tech Stack)",
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://apify.com,https://n8n.io"
+            }
+          },
+          {
+            "name": "crawlSubpages",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Enriched B2B domain profiles"
+          }
+        }
+      }
+    },
+    "/api/yc-startups": {
+      "get": {
+        "summary": "Search Y Combinator Startups (Batch, Industry, Hiring, Emails)",
+        "parameters": [
+          {
+            "name": "onlyHiring",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "industry",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "B2B"
+            }
+          },
+          {
+            "name": "batch",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "W24"
+            }
+          },
+          {
+            "name": "enrichContacts",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "YC startup leads JSON"
+          }
+        }
+      }
+    },
+    "/api/remote-jobs": {
+      "get": {
+        "summary": "4-Board Deduplicated Remote Tech Jobs (Parsed Salary & Visa Flag)",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "python"
+            }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "worldwide"
+            }
+          },
+          {
+            "name": "maxItems",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Normalized remote tech jobs"
+          }
+        }
+      }
+    },
+    "/api/markdown": {
+      "get": {
+        "summary": "Convert Website / Docs to Clean LLM-Ready Markdown (RAG)",
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://docs.apify.com/platform/actors"
+            }
+          },
+          {
+            "name": "maxPages",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 3
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Clean Markdown + token estimates"
+          }
+        }
+      }
+    }
+  }
+}
