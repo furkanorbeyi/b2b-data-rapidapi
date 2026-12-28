@@ -1,3 +1,8 @@
+> **🚀 NEW — 5 Native n8n AI Agent Vault ($29 One-Time, Zero Scraping APIs) + Free Remote MCP Server**
+> - **Preview All 5 Native n8n AI Agents (130 Nodes):** https://storepulse-audit.vercel.app/vault
+> - **Get the Complete 5-Agent Vault + 345-Brand Shopify CSV ($29):** https://forbeyi.gumroad.com/l/bcrvfi
+> - **Free Remote MCP Server (Claude / Cursor / Windsurf):** `https://storepulse-audit.vercel.app/api/mcp`
+
 # B2B Data, Shopify Intel & AI Lead Enrichment API (Vercel + RapidAPI Ready)
 
 Zero-cost serverless REST API bundling 6 zero-browser B2B data pipelines:
